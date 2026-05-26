@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ephyra AI Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="auth-wrapper">
+        <div class="auth-card">
+            <h1 class="auth-title">Ephyra</h1>
+            <p class="auth-subtitle" id="auth-status-msg">Enter credentials to unlock innovation workspace</p>
+            
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="auth-username" placeholder="Username" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="auth-password" placeholder="Password">
+            </div>
+
+            <div class="auth-buttons">
+                <button id="login-btn" class="auth-primary-btn">Login</button>
+                <button id="register-btn" class="auth-secondary-btn">Create User</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-platform-screen" class="app-container" style="display: none;">
+        
+        <button id="sidebar-toggle" class="sidebar-menu-btn" title="Toggle History">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <aside class="sidebar" id="sidebar-panel">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent</h2>
+                <button id="clear-history" class="clear-btn" title="Clear All History">Clear</button>
+            </div>
+            
+            <div id="history-list" class="sidebar-history-list"></div>
+            
+            <div class="sidebar-footer">
+                <span id="display-user-profile"><i class="fa-solid fa-circle-user"></i> Guest User</span>
+                <button id="logout-trigger-btn" class="logout-btn" title="Sign Out Context">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
+            </div>
+        </aside>
+
+        <div class="cyber-grid">
+            <main class="ephyra-card">
+                <h1 class="main-title">Ephyra</h1>
+                <div class="subtitle-pill">From Engineering to Innovation</div>
+
+                <div class="controls-row">
+                    <div class="select-wrapper">
+                        <select id="from-lang">
+                            <optgroup label="Indian Languages">
+                                <option value="te">తెలుగు (Telugu)</option>
+                                <option value="hi">हिन्दी (Hindi)</option>
+                                <option value="ta">தமிழ் (Tamil)</option>
+                                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                                <option value="ml">മലയാളം (Malayalam)</option>
+                                <option value="mr">मराठी (Marathi)</option>
+                                <option value="gu">ગુજરાતી (Gujarati)</option>
+                                <option value="bn">বাংলা (Bengali)</option>
+                                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                                <option value="ur">اردو (Urdu)</option>
+                                <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                                <option value="as">অসমীয়া (Assamese)</option>
+                            </optgroup>
+                            <optgroup label="Global Languages">
+                                <option value="en" selected>English</option>
+                                <option value="es">Español (Spanish)</option>
+                                <option value="fr">Français (French)</option>
+                                <option value="de">Deutsch (German)</option>
+                                <option value="it">Italiano (Italian)</option>
+                                <option value="ja">日本語 (Japanese)</option>
+                                <option value="ko">한국어 (Korean)</option>
+                                <option value="zh">中文 (Chinese)</option>
+                                <option value="ru">Русский (Russian)</option>
+                                <option value="ar">العربية (Arabic)</option>
+                                <option value="pt">Português (Portuguese)</option>
+                                <option value="tr">Türkçe (Turkish)</option>
+                                <option value="nl">Nederlands (Dutch)</option>
+                                <option value="vi">Tiếng Việt (Vietnamese)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <button class="icon-swap" id="swap-languages" title="Swap Languages">
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                    </button>
+
+                    <div class="select-wrapper">
+                        <select id="to-lang">
+                            <optgroup label="Indian Languages">
+                                <option value="te" selected>తెలుగు (Telugu)</option>
+                                <option value="hi">हिन्दी (Hindi)</option>
+                                <option value="ta">தமிழ் (Tamil)</option>
+                                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                                <option value="ml">മലയാളം (Malayalam)</option>
+                                <option value="mr">मराठी (Marathi)</option>
+                                <option value="gu">ગુજરાતી (Gujarati)</option>
+                                <option value="bn">বাংলা (Bengali)</option>
+                                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                                <option value="ur">اردو (Urdu)</option>
+                                <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                                <option value="as">অসমীয়া (Assamese)</option>
+                            </optgroup>
+                            <optgroup label="Global Languages">
+                                <option value="en">English</option>
+                                <option value="es">Español (Spanish)</option>
+                                <option value="fr">Français (French)</option>
+                                <option value="de">Deutsch (German)</option>
+                                <option value="it">Italiano (Italian)</option>
+                                <option value="ja">日本語 (Japanese)</option>
+                                <option value="ko">한국어 (Korean)</option>
+                                <option value="zh">中文 (Chinese)</option>
+                                <option value="ru">Русский (Russian)</option>
+                                <option value="ar">العربية (Arabic)</option>
+                                <option value="pt">Português (Portuguese)</option>
+                                <option value="tr">Türkçe (Turkish)</option>
+                                <option value="nl">Nederlands (Dutch)</option>
+                                <option value="vi">Tiếng Việt (Vietnamese)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-container">
+                    <span class="char-tracker" id="char-count">0/1000</span>
+                    <textarea id="input-text" placeholder="Type your sentence here..."></textarea>
+                </div>
+
+                <div class="btn-center-container">
+                    <button class="action-btn" id="translate-trigger">Translate</button>
+                </div>
+
+                <div class="response-container">
+                    <div class="response-box" id="output-text">Translation response will generate here...</div>
+                    <button class="action-copy" id="copy-trigger" title="Copy Translation">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
