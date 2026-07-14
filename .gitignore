@@ -1,0 +1,9 @@
+# Ignore local user database
+users.db
+
+# Ignore Python caching layers
+__pycache__/
+*.pyc
+
+# Ignore local Flask session file storage
+flask_session/

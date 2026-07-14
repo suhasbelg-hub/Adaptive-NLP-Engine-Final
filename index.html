@@ -6,32 +6,73 @@
     <title>Ephyra AI Platform</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf Library Script Dependency Injection -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
     <div id="auth-screen" class="auth-wrapper">
+        <!-- Live Connection Architecture Status Pill -->
+        <div class="api-status-pill connection-checking">
+            <span class="pulse-dot"></span> <span class="status-text">CONNECTING...</span>
+        </div>
+
         <div class="auth-card">
             <h1 class="auth-title">Ephyra</h1>
             <p class="auth-subtitle" id="auth-status-msg">Enter credentials to unlock innovation workspace</p>
             
-            <div class="input-group">
-                <i class="fa-solid fa-user"></i>
-                <input type="text" id="auth-username" placeholder="Username" autocomplete="off">
-            </div>
-            <div class="input-group">
-                <i class="fa-solid fa-lock"></i>
-                <input type="password" id="auth-password" placeholder="Password">
+            <div id="standard-auth-inputs">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="auth-username" placeholder="Username" autocomplete="off">
+                </div>
+                <div class="input-group" id="email-input-container">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="auth-email" placeholder="Gmail Address (e.g., user@gmail.com)">
+                </div>
+                <div class="input-group" id="password-input-container">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="auth-password" placeholder="Password">
+                </div>
             </div>
 
-            <div class="auth-buttons">
+            <div id="forgot-password-inputs" style="display: none;">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="forgot-username" placeholder="Enter Username">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="forgot-email" placeholder="Enter Recovery Gmail ID">
+                </div>
+                <button id="send-otp-btn" class="auth-primary-btn" style="margin-bottom: 15px;">Send Verification OTP</button>
+
+                <div id="otp-verification-block" style="display: none; margin-top: 10px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                    <div class="input-group">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <input type="text" id="verification-otp" placeholder="Enter 4-Digit Code">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="recovery-new-password" placeholder="Enter New Password">
+                    </div>
+                    <button id="reset-password-btn" class="auth-primary-btn">Update Profile Password</button>
+                </div>
+            </div>
+
+            <div class="auth-buttons" id="auth-action-cluster">
                 <button id="login-btn" class="auth-primary-btn">Login</button>
                 <button id="register-btn" class="auth-secondary-btn">Create User</button>
+                <span id="forgot-password-trigger" class="forgot-link">Forgot Password?</span>
+            </div>
+
+            <div class="auth-buttons" id="recovery-back-cluster" style="display: none; margin-top: 15px;">
+                <span id="back-to-login-trigger" class="forgot-link"><i class="fa-solid fa-arrow-left"></i> Return to Login</span>
             </div>
         </div>
     </div>
 
     <div id="main-platform-screen" class="app-container" style="display: none;">
-        
         <button id="sidebar-toggle" class="sidebar-menu-btn" title="Toggle History">
             <i class="fa-solid fa-bars"></i>
         </button>
@@ -41,9 +82,7 @@
                 <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent</h2>
                 <button id="clear-history" class="clear-btn" title="Clear All History">Clear</button>
             </div>
-            
             <div id="history-list" class="sidebar-history-list"></div>
-            
             <div class="sidebar-footer">
                 <span id="display-user-profile"><i class="fa-solid fa-circle-user"></i> Guest User</span>
                 <button id="logout-trigger-btn" class="logout-btn" title="Sign Out Context">
@@ -54,6 +93,11 @@
 
         <div class="cyber-grid">
             <main class="ephyra-card">
+                <!-- Live Connection Architecture Status Pill -->
+                <div class="api-status-pill connection-checking">
+                    <span class="pulse-dot"></span> <span class="status-text">CONNECTING...</span>
+                </div>
+
                 <h1 class="main-title">Ephyra</h1>
                 <div class="subtitle-pill">From Engineering to Innovation</div>
 
@@ -61,21 +105,21 @@
                     <div class="select-wrapper">
                         <select id="from-lang">
                             <optgroup label="Indian Languages">
-                                <option value="te">తెలుగు (Telugu)</option>
-                                <option value="hi">हिन्दी (Hindi)</option>
+                                <option value="te" selected>తెలుగు (Telugu)</option>
+                                <option value="hi">హిन्दी (Hindi)</option>
                                 <option value="ta">தமிழ் (Tamil)</option>
                                 <option value="kn">ಕನ್ನಡ (Kannada)</option>
                                 <option value="ml">മലയാളം (Malayalam)</option>
-                                <option value="mr">मराठी (Marathi)</option>
+                                <option value="mr">మరాठी (Marathi)</option>
                                 <option value="gu">ગુજરાતી (Gujarati)</option>
                                 <option value="bn">বাংলা (Bengali)</option>
                                 <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
                                 <option value="ur">اردو (Urdu)</option>
                                 <option value="or">ଓଡ଼ିଆ (Odia)</option>
-                                <option value="as">অসমীয়া (Assamese)</option>
+                                <option value="as">অસમীయా (Assamese)</option>
                             </optgroup>
                             <optgroup label="Global Languages">
-                                <option value="en" selected>English</option>
+                                <option value="en">English</option>
                                 <option value="es">Español (Spanish)</option>
                                 <option value="fr">Français (French)</option>
                                 <option value="de">Deutsch (German)</option>
@@ -100,21 +144,21 @@
                     <div class="select-wrapper">
                         <select id="to-lang">
                             <optgroup label="Indian Languages">
-                                <option value="te" selected>తెలుగు (Telugu)</option>
-                                <option value="hi">हिन्दी (Hindi)</option>
+                                <option value="te">తెలుగు (Telugu)</option>
+                                <option value="hi">హిन्दी (Hindi)</option>
                                 <option value="ta">தமிழ் (Tamil)</option>
                                 <option value="kn">ಕನ್ನಡ (Kannada)</option>
                                 <option value="ml">മലയാളം (Malayalam)</option>
-                                <option value="mr">मराठी (Marathi)</option>
+                                <option value="mr">మరాठी (Marathi)</option>
                                 <option value="gu">ગુજરાતી (Gujarati)</option>
                                 <option value="bn">বাংলা (Bengali)</option>
                                 <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
                                 <option value="ur">اردو (Urdu)</option>
                                 <option value="or">ଓଡ଼ିଆ (Odia)</option>
-                                <option value="as">অসমীয়া (Assamese)</option>
+                                <option value="as">অસમীయా (Assamese)</option>
                             </optgroup>
                             <optgroup label="Global Languages">
-                                <option value="en">English</option>
+                                <option value="en" selected>English</option>
                                 <option value="es">Español (Spanish)</option>
                                 <option value="fr">Français (French)</option>
                                 <option value="de">Deutsch (German)</option>
@@ -136,17 +180,47 @@
                 <div class="text-container">
                     <span class="char-tracker" id="char-count">0/1000</span>
                     <textarea id="input-text" placeholder="Type your sentence here..."></textarea>
+                    <button id="mic-trigger" class="action-mic" title="Listen to Voice Input">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
                 </div>
 
                 <div class="btn-center-container">
                     <button class="action-btn" id="translate-trigger">Translate</button>
                 </div>
 
-                <div class="response-container">
-                    <div class="response-box" id="output-text">Translation response will generate here...</div>
-                    <button class="action-copy" id="copy-trigger" title="Copy Translation">
-                        <i class="fa-regular fa-copy"></i>
-                    </button>
+                <div id="metrics-display-block" style="display: none; margin-top: 25px;">
+                    <div class="metrics-section-label">Transliteration Output</div>
+                    <div class="response-container" style="margin-bottom: 20px;">
+                        <div class="response-box native-script-output" id="transliteration-text">Transliterated text script placeholder...</div>
+                    </div>
+
+                    <div class="metrics-section-label">Translation Output</div>
+                    <div class="response-container">
+                        <div class="response-box" id="output-text">Translation response will generate here...</div>
+                        <div class="response-actions-cluster">
+                            <button id="export-pdf-trigger" title="Export PDF Report" style="display: none;">EXPORT</button>
+                            <button class="action-speaker" id="speaker-trigger" title="Speak Translation">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                            <button class="action-copy" id="copy-trigger" title="Copy Translation">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <!-- Requirement Met: Added a Reset Icon right inside the cluster -->
+                            <button class="action-reset" id="clear-workspace-trigger" title="Translate New Text">
+                                <i class="fa-solid fa-arrow-rotate-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="metrics-section-label">Language Usage</div>
+                    <div class="analysis-box" id="usage-bars-panel"></div>
+
+                    <div class="metrics-section-label">Regional Influence Vector (Word Token Assignment)</div>
+                    <div class="analysis-box vector-tokens" id="vector-tokens-panel"></div>
+
+                    <div class="metrics-section-label">Dominant Linguistic Signature</div>
+                    <div class="analysis-box signature-banner" id="signature-badge-panel">IDENTIFYING MIXTURE...</div>
                 </div>
             </main>
         </div>
